@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapa Conceptual – Marcos Normativos en Salud Pública Colombia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --teal: #0e7c7b;
+    --gold: #c9973a;
+    --gold-light: #e8b95a;
+    --sky: #2e9cca;
+    --rose: #c0392b;
+    --green: #1a7a4a;
+    --purple: #6c3f82;
+    --orange: #d4612a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--navy);
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── Background texture ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(14,124,123,.25) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 80%, rgba(201,151,58,.12) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 35% at 5% 90%, rgba(46,156,202,.12) 0%, transparent 55%);
+    pointer-events: none; z-index: 0;
+  }
+
+  .container {
+    position: relative; z-index: 1;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 48px 32px 64px;
+  }
+
+  /* ── Header ── */
+  header { text-align: center; margin-bottom: 56px; }
+
+  .flag-bar {
+    width: 120px; height: 6px;
+    background: linear-gradient(90deg, #fcd116 33%, #003087 33% 66%, #ce1126 66%);
+    margin: 0 auto 24px;
+    border-radius: 3px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: var(--cream);
+    letter-spacing: -0.02em;
+    margin-bottom: 10px;
+  }
+
+  header h1 span { color: var(--gold-light); }
+
+  header p {
+    font-size: .95rem; font-weight: 300;
+    color: rgba(245,240,232,.65);
+    max-width: 680px; margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── CENTER NODE ── */
+  .map-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .center-node {
+    background: linear-gradient(135deg, var(--teal) 0%, #0a5959 100%);
+    border: 2px solid var(--gold);
+    border-radius: 16px;
+    padding: 26px 40px;
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(14,124,123,.4), 0 0 0 8px rgba(201,151,58,.12);
+    position: relative;
+    animation: pulse-border 3s ease-in-out infinite;
+  }
+
+  @keyframes pulse-border {
+    0%,100% { box-shadow: 0 0 40px rgba(14,124,123,.4), 0 0 0 8px rgba(201,151,58,.12); }
+    50%      { box-shadow: 0 0 60px rgba(14,124,123,.6), 0 0 0 12px rgba(201,151,58,.2); }
+  }
+
+  .center-node .label {
+    font-size: .7rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--gold-light); font-weight: 700; margin-bottom: 8px;
+  }
+
+  .center-node h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem; font-weight: 700;
+    color: var(--white); line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  .center-node p {
+    font-size: .85rem; color: rgba(255,255,255,.8);
+    line-height: 1.55; font-weight: 300;
+  }
+
+  /* ── CONNECTOR ARROWS ── */
+  .connector-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .arrow-down {
+    width: 2px; height: 36px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    position: relative; margin: 0 auto;
+  }
+  .arrow-down::after {
+    content: '▼'; position: absolute;
+    bottom: -14px; left: 50%; transform: translateX(-50%);
+    color: var(--gold); font-size: .65rem;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; max-width: 900px;
+    margin-bottom: -8px;
+  }
+  .section-label span {
+    font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    font-weight: 700; color: rgba(245,240,232,.45);
+    white-space: nowrap;
+  }
+  .section-label::before, .section-label::after {
+    content: ''; flex: 1; height: 1px;
+    background: rgba(245,240,232,.15);
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+    width: 100%;
+  }
+
+  .card {
+    border-radius: 14px;
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: transform .25s ease, box-shadow .25s ease;
+    border: 1.5px solid rgba(255,255,255,.1);
+  }
+
+  .card::before {
+    content: ''; position: absolute;
+    inset: 0; opacity: 0;
+    background: rgba(255,255,255,.04);
+    transition: opacity .25s;
+  }
+
+  .card:hover { transform: translateY(-4px); }
+  .card:hover::before { opacity: 1; }
+
+  /* Card accent stripe */
+  .card::after {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .card-ley     { background: linear-gradient(145deg, #1a0e3a 0%, #241352 100%); }
+  .card-ley::after     { background: linear-gradient(90deg, #6c3f82, #9b59b6); }
+
+  .card-pais    { background: linear-gradient(145deg, #0e2638 0%, #133550 100%); }
+  .card-pais::after    { background: linear-gradient(90deg, #2e9cca, #5dade2); }
+
+  .card-maite   { background: linear-gradient(145deg, #1a2e0e 0%, #1f3d10 100%); }
+  .card-maite::after   { background: linear-gradient(90deg, #1a7a4a, #27ae60); }
+
+  .card-rias    { background: linear-gradient(145deg, #2e1a0e 0%, #3d2410 100%); }
+  .card-rias::after    { background: linear-gradient(90deg, #d4612a, #e67e22); }
+
+  .card-pdsp    { background: linear-gradient(145deg, #2e0e0e 0%, #3d1010 100%); }
+  .card-pdsp::after    { background: linear-gradient(90deg, #c0392b, #e74c3c); }
+
+  .card-badge {
+    display: inline-block;
+    font-size: .62rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 20px;
+    margin-bottom: 12px;
+    border: 1px solid currentColor;
+  }
+
+  .badge-ley   { color: #b07fd4; }
+  .badge-pais  { color: #5dade2; }
+  .badge-maite { color: #52be80; }
+  .badge-rias  { color: #f0a45c; }
+  .badge-pdsp  { color: #f1948a; }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    line-height: 1.2; margin-bottom: 4px;
+    color: var(--white);
+  }
+
+  .card .subtitle {
+    font-size: .72rem; font-weight: 600;
+    letter-spacing: .06em; text-transform: uppercase;
+    margin-bottom: 12px; opacity: .6;
+  }
+
+  .card p {
+    font-size: .82rem; line-height: 1.55;
+    color: rgba(255,255,255,.72); font-weight: 300;
+    margin-bottom: 14px;
+  }
+
+  .card ul {
+    list-style: none; display: flex; flex-direction: column; gap: 5px;
+  }
+
+  .card ul li {
+    font-size: .78rem; color: rgba(255,255,255,.65);
+    padding-left: 14px; position: relative; line-height: 1.4;
+  }
+
+  .card ul li::before {
+    content: '›'; position: absolute; left: 0;
+    font-weight: 700; font-size: .9rem; top: -1px;
+  }
+
+  .card-ley  ul li::before { color: #b07fd4; }
+  .card-pais ul li::before { color: #5dade2; }
+  .card-maite ul li::before { color: #52be80; }
+  .card-rias  ul li::before { color: #f0a45c; }
+  .card-pdsp  ul li::before { color: #f1948a; }
+
+  /* ── RELATIONS ROW ── */
+  .relations-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    width: 100%;
+  }
+
+  .rel-card {
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 12px;
+    padding: 18px 16px;
+    text-align: center;
+    transition: background .2s;
+  }
+
+  .rel-card:hover { background: rgba(255,255,255,.07); }
+
+  .rel-icon {
+    font-size: 1.6rem; margin-bottom: 8px; display: block;
+  }
+
+  .rel-card h4 {
+    font-size: .8rem; font-weight: 700;
+    letter-spacing: .05em; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 6px;
+  }
+
+  .rel-card p {
+    font-size: .75rem; color: rgba(255,255,255,.55);
+    line-height: 1.5; font-weight: 300;
+  }
+
+  /* ── FOOTER AXIS ── */
+  .axis-strip {
+    width: 100%;
+    background: linear-gradient(135deg, rgba(14,124,123,.25) 0%, rgba(201,151,58,.2) 100%);
+    border: 1px solid rgba(201,151,58,.25);
+    border-radius: 12px;
+    padding: 20px 28px;
+    display: flex; align-items: center; gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .axis-strip .icon { font-size: 2rem; flex-shrink: 0; }
+
+  .axis-strip div h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; color: var(--gold-light); margin-bottom: 4px;
+  }
+
+  .axis-strip div p {
+    font-size: .8rem; color: rgba(255,255,255,.6); line-height: 1.5; font-weight: 300;
+  }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag {
+    font-size: .65rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 3px 9px; border-radius: 20px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.18);
+    color: rgba(255,255,255,.7);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex; flex-wrap: wrap; justify-content: center;
+    gap: 14px; margin-top: 8px;
+  }
+
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: .72rem; color: rgba(255,255,255,.5);
+  }
+
+  .legend-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── FADE-IN ANIMATION ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card, .rel-card, .axis-strip, .center-node {
+    animation: fadeUp .6s ease both;
+  }
+
+  .card:nth-child(1) { animation-delay: .1s; }
+  .card:nth-child(2) { animation-delay: .2s; }
+  .card:nth-child(3) { animation-delay: .3s; }
+  .card:nth-child(4) { animation-delay: .4s; }
+  .card:nth-child(5) { animation-delay: .5s; }
+
+  /* ── RESPONSIVE ── */
+  /* ── ACTORS GRID ── */
+  .actors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    width: 100%;
+  }
+
+  .actor-card {
+    border-radius: 14px;
+    padding: 20px 18px;
+    border: 1.5px solid rgba(255,255,255,.1);
+    transition: transform .25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .actor-card::after {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    border-radius: 14px 14px 0 0;
+  }
+
+  .actor-card:hover { transform: translateY(-4px); }
+
+  .actor-estado  { background: linear-gradient(145deg, #0d2137 0%, #112d4e 100%); }
+  .actor-estado::after  { background: linear-gradient(90deg, #1a6fa8, #3498db); }
+
+  .actor-ente    { background: linear-gradient(145deg, #0e2a1a 0%, #133d22 100%); }
+  .actor-ente::after    { background: linear-gradient(90deg, #1e8449, #27ae60); }
+
+  .actor-eps     { background: linear-gradient(145deg, #2a1a0e 0%, #3d2710 100%); }
+  .actor-eps::after     { background: linear-gradient(90deg, #c87722, #e67e22); }
+
+  .actor-ips     { background: linear-gradient(145deg, #1a0e2a 0%, #281040 100%); }
+  .actor-ips::after     { background: linear-gradient(90deg, #7d3c98, #9b59b6); }
+
+  .actor-comunidad { background: linear-gradient(145deg, #2a0e0e 0%, #3d1212 100%); }
+  .actor-comunidad::after { background: linear-gradient(90deg, #b03a2e, #e74c3c); }
+
+  .actor-otros   { background: linear-gradient(145deg, #1a1a0e 0%, #29290f 100%); }
+  .actor-otros::after   { background: linear-gradient(90deg, #9a7d0a, #d4ac0d); }
+
+  .actor-icon {
+    font-size: 1.8rem; margin-bottom: 10px; display: block;
+  }
+
+  .actor-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem; font-weight: 700;
+    color: var(--white); margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .actor-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+  .actor-card ul li {
+    font-size: .78rem; color: rgba(255,255,255,.65);
+    padding-left: 14px; position: relative; line-height: 1.4;
+  }
+
+  .actor-card ul li::before {
+    content: '›'; position: absolute; left: 0;
+    font-weight: 700; font-size: .9rem; top: -1px;
+    color: var(--gold-light);
+  }
+
+  .actor-estado  ul li::before { color: #5dade2; }
+  .actor-ente    ul li::before { color: #52be80; }
+  .actor-eps     ul li::before { color: #f0a45c; }
+  .actor-ips     ul li::before { color: #bb8fce; }
+  .actor-comunidad ul li::before { color: #f1948a; }
+  .actor-otros   ul li::before { color: #f9e79f; }
+
+  @media (max-width: 640px) {
+    .container { padding: 28px 18px 44px; }
+    header h1 { font-size: 1.5rem; }
+    .cards-grid { grid-template-columns: 1fr; }
+    .relations-row { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="flag-bar"></div>
+    <h1>Marcos Normativos de la<br><span>Gestión en Salud Pública</span> en Colombia</h1>
+
+  </header>
+
+  <div class="map-wrapper">
+
+    <!-- NODO CENTRAL -->
+    <div class="center-node">
+      <h2>Gestión de la Salud Pública en Colombia</h2>
+    </div>
+
+    <div class="arrow-down"></div>
+
+    <!-- SECTION LABEL -->
+    <div class="section-label">
+      <span>Instrumentos Normativos Fundamentales</span>
+    </div>
+
+    <!-- CARDS NORMATIVOS -->
+    <div class="cards-grid">
+
+      <!-- LEY 1751 -->
+      <div class="card card-ley">
+        <span class="card-badge badge-ley">Ley 1751 · 2015</span>
+        <h3>Ley Estatutaria de Salud</h3>
+        <p class="subtitle">Derecho Fundamental a la Salud</p>
+        <p>Eleva la salud a derecho fundamental autónomo, irrenunciable e indivisible, estableciendo las obligaciones del Estado y los principios que rigen el sistema.</p>
+        <ul>
+          <li>Garantía del derecho sin discriminación</li>
+          <li>Principios: universalidad, equidad, continuidad</li>
+          <li>Elementos esenciales: disponibilidad, aceptabilidad, calidad</li>
+          <li>Límites al plan de beneficios (exclusiones)</li>
+          <li>Base constitucional de toda la normativa posterior</li>
+        </ul>
+      </div>
+
+      <!-- PAIS -->
+      <div class="card card-pais">
+        <span class="card-badge badge-pais">Res. 429 · 2016</span>
+        <h3>Política PAIS</h3>
+        <p class="subtitle">Política de Atención Integral en Salud</p>
+        <p>Define el marco estratégico que orienta el SGSSS hacia la integralidad, centrando la atención en las personas, familias y comunidades en su entorno territorial.</p>
+        <ul>
+          <li>Enfoque de atención primaria en salud (APS)</li>
+          <li>Salud familiar y comunitaria</li>
+          <li>Gestión integral del riesgo en salud (GIRS)</li>
+          <li>Articulación sectorial e intersectorial</li>
+          <li>Marco estratégico que da coherencia al sistema</li>
+        </ul>
+      </div>
+
+      <!-- MAITE -->
+      <div class="card card-maite">
+        <span class="card-badge badge-maite">Res. 2626 · 2019</span>
+        <h3>Modelo MAITE</h3>
+        <p class="subtitle">Modelo de Acción Integral Territorial</p>
+        <p>Operacionaliza la política PAIS en los territorios mediante acuerdos interinstitucionales y herramientas de gestión local que responden a las necesidades poblacionales.</p>
+        <ul>
+          <li>7 componentes: MAS, MIAS, equipos de salud</li>
+          <li>Caracterización y gestión del riesgo territorial</li>
+          <li>Redes integrales de prestadores (RIPSS)</li>
+          <li>Enfoque diferencial y poblacional</li>
+          <li>Coordinación entre aseguradores y prestadores</li>
+        </ul>
+      </div>
+
+      <!-- RIAS -->
+      <div class="card card-rias">
+        <span class="card-badge badge-rias">Res. 3280 · 2018</span>
+        <h3>Rutas RIAS</h3>
+        <p class="subtitle">Rutas Integrales de Atención en Salud</p>
+        <p>Establece las condiciones necesarias para que el individuo, la familia y la comunidad reciban intervenciones integrales a lo largo del ciclo vital con calidad y oportunidad.</p>
+        <ul>
+          <li>Ruta de promoción y mantenimiento de la salud</li>
+          <li>Rutas específicas por grupo poblacional</li>
+          <li>Continuidad y articulación de servicios</li>
+          <li>Atención individual, familiar y colectiva</li>
+          <li>Indicadores de seguimiento y evaluación</li>
+        </ul>
+      </div>
+
+      <!-- PDSP -->
+      <div class="card card-pdsp">
+        <span class="card-badge badge-pdsp">Res. 2367 · 2023</span>
+        <h3>Plan PDSP</h3>
+        <p class="subtitle">Plan Decenal de Salud Pública 2022-2031</p>
+        <p>Instrumento de planificación de largo plazo que define las prioridades en salud pública, las metas nacionales y las estrategias para la próxima década.</p>
+        <ul>
+          <li>8 dimensiones prioritarias de salud pública</li>
+          <li>Determinantes sociales de la salud (DSS)</li>
+          <li>Gestión del riesgo y emergencias sanitarias</li>
+          <li>Metas e indicadores de impacto 2022–2031</li>
+          <li>Gobernanza y participación comunitaria</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- SECTION LABEL ACTORES -->
+    <div class="section-label">
+      <span>Actores Involucrados y sus Responsabilidades</span>
+    </div>
+
+    <div class="actors-grid">
+
+      <div class="actor-card actor-estado">
+        <span class="actor-icon">🏛️</span>
+        <h4>Estado / MinSalud</h4>
+        <ul>
+          <li>Formular políticas, planes y normas nacionales</li>
+          <li>Garantizar el derecho fundamental a la salud (Ley 1751)</li>
+          <li>Expedir resoluciones: PAIS, MAITE, RIAS, PDSP</li>
+          <li>Asignar y gestionar recursos del SGSSS</li>
+          <li>Vigilar y controlar el sistema de salud</li>
+        </ul>
+      </div>
+
+      <div class="actor-card actor-ente">
+        <span class="actor-icon">🏢</span>
+        <h4>Entidades Territoriales</h4>
+        <ul>
+          <li>Adaptar e implementar la política PAIS en el territorio</li>
+          <li>Ejecutar el Modelo MAITE localmente</li>
+          <li>Elaborar planes territoriales de salud (PTS)</li>
+          <li>Coordinar la red de prestadores (RIPSS)</li>
+          <li>Gestionar el riesgo colectivo e individual</li>
+        </ul>
+      </div>
+
+      <div class="actor-card actor-eps">
+        <span class="actor-icon">🏦</span>
+        <h4>EPS / Aseguradoras</h4>
+        <ul>
+          <li>Implementar las Rutas RIAS para sus afiliados</li>
+          <li>Gestionar integralmente el riesgo en salud (GIRS)</li>
+          <li>Coordinar con prestadores la atención continua</li>
+          <li>Reportar indicadores de seguimiento al MinSalud</li>
+          <li>Garantizar acceso y cobertura de servicios</li>
+        </ul>
+      </div>
+
+      <div class="actor-card actor-ips">
+        <span class="actor-icon">🏥</span>
+        <h4>IPS / Prestadores</h4>
+        <ul>
+          <li>Ejecutar las intervenciones de las RIAS en consulta</li>
+          <li>Conformar y operar las redes RIPSS</li>
+          <li>Brindar atención primaria, especializada y hospitalaria</li>
+          <li>Registrar datos en sistemas de información en salud</li>
+          <li>Participar en equipos de salud del modelo MAITE</li>
+        </ul>
+      </div>
+
+      <div class="actor-card actor-comunidad">
+        <span class="actor-icon">👥</span>
+        <h4>Comunidad / Ciudadanía</h4>
+        <ul>
+          <li>Ejercer el derecho fundamental a la salud (Ley 1751)</li>
+          <li>Participar en espacios de planeación y veeduría</li>
+          <li>Adoptar hábitos de vida saludable (RIAS promoción)</li>
+          <li>Vincularse a procesos de salud familiar y comunitaria</li>
+          <li>Exigir rendición de cuentas a actores del sistema</li>
+        </ul>
+      </div>
+
+      <div class="actor-card actor-otros">
+        <span class="actor-icon">🤝</span>
+        <h4>Otros Sectores e Instituciones</h4>
+        <ul>
+          <li>Aportar a los determinantes sociales de la salud (PDSP)</li>
+          <li>Educación, vivienda, ambiente y trabajo articulados</li>
+          <li>Participar en la gestión intersectorial del MAITE</li>
+          <li>Contribuir a metas del Plan Decenal 2022–2031</li>
+          <li>Implementar acciones de promoción y prevención</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- SECTION LABEL 2 -->
+    <div class="section-label">
+      <span>Interrelaciones y Ejes Transversales</span>
+    </div>
+
+    <!-- RELACIONES -->
+    <div class="relations-row">
+
+      <div class="rel-card">
+        <span class="rel-icon">⚖️</span>
+        <h4>Fundamento Legal</h4>
+        <p>La Ley 1751 es el pilar jurídico que legitima y da coherencia a toda la normativa sectorial. Ningún instrumento puede contrariarla.</p>
+      </div>
+
+      <div class="rel-card">
+        <span class="rel-icon">🗺️</span>
+        <h4>Territorialización</h4>
+        <p>PAIS define el QUÉ; MAITE define el CÓMO en el territorio, adaptando la política a contextos locales y poblacionales.</p>
+      </div>
+
+      <div class="rel-card">
+        <span class="rel-icon">🔄</span>
+        <h4>Integralidad</h4>
+        <p>Las RIAS operativizan los servicios garantizando la integralidad del cuidado desde la promoción hasta la rehabilitación.</p>
+      </div>
+
+      <div class="rel-card">
+        <span class="rel-icon">📊</span>
+        <h4>Planificación Decenal</h4>
+        <p>El PDSP establece el horizonte estratégico, articulando metas que todos los instrumentos deben contribuir a alcanzar.</p>
+      </div>
+
+      <div class="rel-card">
+        <span class="rel-icon">🤝</span>
+        <h4>Intersectorialidad</h4>
+        <p>Todos los marcos reconocen que la salud se construye más allá del sector, vinculando educación, vivienda, ambiente y trabajo.</p>
+      </div>
+
+    </div>
+
+    <!-- EJE ARTICULADOR FINAL -->
+    <div class="axis-strip">
+      <span class="icon">🏥</span>
+      <div style="flex:1">
+        <h4>Resultado Esperado: Gestión en Salud Pública Fortalecida</h4>
+        <p>La articulación coherente de estos cinco marcos normativos produce un sistema de salud pública capaz de garantizar el derecho a la salud con integralidad, equidad territorial y enfoque diferencial, mejorando los determinantes sociales y los resultados en salud de la población colombiana.</p>
+        <div class="tags">
+          <span class="tag">Equidad</span>
+          <span class="tag">Integralidad</span>
+          <span class="tag">Territorialidad</span>
+          <span class="tag">Participación</span>
+          <span class="tag">Calidad</span>
+          <span class="tag">Continuidad</span>
+          <span class="tag">Determinantes Sociales</span>
+          <span class="tag">Gestión del Riesgo</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LEYENDA -->
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#9b59b6"></div>Ley 1751/2015 – Estatutaria</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#2e9cca"></div>Res. 429/2016 – PAIS</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#1a7a4a"></div>Res. 2626/2019 – MAITE</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#d4612a"></div>Res. 3280/2018 – RIAS</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#c0392b"></div>Res. 2367/2023 – PDSP</div>
+    </div>
+
+  </div><!-- /map-wrapper -->
+</div><!-- /container -->
+
+</body>
+</html>
